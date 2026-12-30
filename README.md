@@ -34,9 +34,16 @@ http://localhost:8080.
 
 ## Deploying
 
-Upload the root `.html` files and the `assets/` folder to any static host (Netlify, Vercel, GitHub Pages,
-Cloudflare Pages, or a traditional host). No server code is required. A domain still needs to be
-purchased (the intake form says none is owned yet).
+The site is hosted on GitHub Pages from the `main` branch of
+https://github.com/xtraordinaryDev/AspireFitness and is live at
+**https://xtraordinarydev.github.io/AspireFitness/**.
+
+Every push to `main` runs `.github/workflows/static.yml`, which uploads the repository as-is and
+deploys it. Nothing to build. To publish a change: edit, commit, `git push`, and wait a minute or two
+for the "Deploy static content to Pages" run to finish under the repo's Actions tab.
+
+A custom domain can be added later under Settings → Pages once one is purchased (the intake form says
+none is owned yet).
 
 ## The contact form
 
