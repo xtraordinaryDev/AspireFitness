@@ -40,9 +40,9 @@ purchased (the intake form says none is owned yet).
 
 ## The contact form
 
-`contact.html` posts to FormSubmit (`https://formsubmit.co/ajax/Aspirefitness2023@gmail.com`), a free
+`contact.html` posts to FormSubmit (`https://formsubmit.co/ajax/Michelle@aspirefitnessmn.com`), a free
 service that forwards submissions to that inbox. The first time the live site submits a form, FormSubmit
-emails Aspirefitness2023@gmail.com a one-time activation link that must be clicked. If you prefer another
+emails Michelle@aspirefitnessmn.com a one-time activation link that must be clicked. If you prefer another
 service (Netlify Forms, Formspree, a Google Form), change the form `action` in `contact.html`
 and the fetch call in `assets/js/main.js`.
 

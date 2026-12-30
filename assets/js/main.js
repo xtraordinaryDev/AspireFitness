@@ -76,7 +76,7 @@
         status.className = "form__status ok";
         form.reset();
       } catch (err) {
-        status.innerHTML = "The form could not be sent from this page. Please email <a href=\"mailto:Aspirefitness2023@gmail.com\">Aspirefitness2023@gmail.com</a> or call 612-357-1071.";
+        status.innerHTML = "The form could not be sent from this page. Please email <a href=\"mailto:Michelle@aspirefitnessmn.com\">Michelle@aspirefitnessmn.com</a> or call 612-357-1071.";
         status.className = "form__status err";
       } finally {
         btn.disabled = false; btn.textContent = "Send message";
