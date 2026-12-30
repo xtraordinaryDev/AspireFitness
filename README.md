@@ -17,6 +17,7 @@ Website Intake Form and the photos, flyers, logo and videos Michelle supplied.
 | `testimonials.html` | Testimonials: written stories, three videos, progress photos |
 | `resources.html` | Educational Resources: nine plain-language topic summaries |
 | `contact.html` | Contact & Registration: interest form, contact details, hours, registration steps, map |
+| `privacy.html` | Privacy notice for the contact form |
 
 ## How it is built
 
@@ -53,26 +54,33 @@ emails Michelle@aspirefitnessmn.com a one-time activation link that must be clic
 service (Netlify Forms, Formspree, a Google Form), change the form `action` in `contact.html`
 and the fetch call in `assets/js/main.js`.
 
-## Open items to confirm with Michelle before launch
+## Decisions already made (Dec 30, 2026)
 
-1. **Series price.** The intake form says $156 for the four-workshop series; every flyer says $150
-   ("save $30"). The site uses $150.
-2. **Workshop 1 flyer** is labeled "Workshop 2 BUILD" on the flyer artwork itself. The site calls it
-   Workshop 1, matching the series overview.
-3. **Amazon links.** The intake gave two links in the order book, then journal:
-   book https://a.co/d/0hr7mnFO, journal https://a.co/d/05hwmxIZ. Confirm each opens the right product.
-4. **Client permission.** Testimonial names and quotes, the two before/after photos, the three attendee
-   videos, and the group/event photos all show identifiable people. Confirm each person has agreed to
-   appear on a public website.
-5. **Event photo grouping.** The photo index notes that "EmpowHer workshop" vs "EmpowHer 2.0" photos
-   were sorted by the order Michelle sent them, not by labels. Confirm the captions.
-6. **Hours.** Intake says "M-F 4-6 (Sept–June)"; the site shows 4:00–6:00 pm. Saturday hours
-   (11:30–2:00) don't overlap the 10:15 am Saturday cohort; confirm both are right.
-7. **Spelling of EmpowHer.** The intake uses "EmpowHer"; the photo folders say "Empower". Site uses EmpowHer.
-8. **Video captions.** The three testimonial videos have no transcript. Adding captions (and a one-line
-   quote from each) would help accessibility and SEO.
-9. **Map embed** on the Contact page uses a Google Maps iframe and needs a live internet connection to display.
-10. **Domain and email.** Choose a domain (e.g. aspirefitnessmn.com) and consider a branded email address.
+- **Series price** is shown as $150, matching all four flyers and the "save $30" math. The intake said $156.
+- **Workshop 1 flyer** artwork is labeled "Workshop 2 BUILD". The site calls it Workshop 1 to match the series overview.
+- **Amazon links.** The intake listed them in the order book, then journal, but they were the other way round.
+  Verified against the live product pages: https://a.co/d/05hwmxIZ is the book (ASIN B0HJ3YGQMM) and
+  https://a.co/d/0hr7mnFO is the Companion Journal (ASIN B0HJGJ556Z). The site uses the corrected mapping.
+- **LinkedIn.** The intake URL (linkedin.com/in/michelle-dalluge) does not exist. The site links
+  https://www.linkedin.com/in/michelle-dalluge-71108a12b/ ("Owner of Aspire Fitness / Personal Trainer at TheFitLab").
+- **Hours** are exactly as the intake gives them, with the 4-6 read as pm.
+- **Client photos, names and videos** stay on the site. Michelle is responsible for having each person's consent.
+- **Privacy notice** lives at `privacy.html`, linked from every footer and from under the contact form.
+- **Email** is Michelle@aspirefitnessmn.com. The first form submission triggers a one-time FormSubmit
+  activation email to that address; the link in it must be clicked before messages are delivered.
+
+## Still open
+
+1. **Custom domain.** Xavier has bought one. Once it is attached under the repo's Settings > Pages,
+   replace `https://xtraordinarydev.github.io/AspireFitness/` in the canonical and og:url tags of all 12
+   HTML files and in this README.
+2. **Event photo grouping.** "EmpowHer workshop" vs "EmpowHer 2.0" photos were sorted by the order Michelle
+   sent them, not by labels. Confirm the captions.
+3. **Spelling of EmpowHer.** The intake uses "EmpowHer"; the photo folders say "Empower". Site uses EmpowHer.
+4. **Reader review** quote on the Books page is attributed only as "Reader review" because the intake gave no name.
+5. **Map embed** on the Contact page uses a Google Maps iframe and needs a live internet connection to display.
+6. **Business address.** Yelp and MapQuest list an older Aspire Fitness address at 1583 Hamline Ave N.
+   The site uses the intake address, 576 Front Ave. Michelle may want to update those listings.
 
 ## Asset notes
 
