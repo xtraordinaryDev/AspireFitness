@@ -1,0 +1,86 @@
+/* Aspire Fitness — small, dependency-free behaviours */
+(function () {
+  "use strict";
+
+  // Footer year
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // Mobile navigation
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+  }
+
+  // Carousels: native scroll-snap with buttons and arrow keys
+  document.querySelectorAll(".carousel").forEach((c) => {
+    const track = c.querySelector(".carousel__track");
+    const prev = c.querySelector("[data-prev]");
+    const next = c.querySelector("[data-next]");
+    if (!track) return;
+    const step = () => {
+      const first = track.firstElementChild;
+      return first ? first.getBoundingClientRect().width + 20 : 320;
+    };
+    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: "smooth" });
+    prev && prev.addEventListener("click", () => go(-1));
+    next && next.addEventListener("click", () => go(1));
+    track.setAttribute("tabindex", "0");
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+  });
+
+  // Only one testimonial video plays at a time
+  const videos = document.querySelectorAll("video");
+  videos.forEach((v) => {
+    v.addEventListener("play", () => videos.forEach((o) => { if (o !== v) o.pause(); }));
+  });
+
+  // Contact / interest form
+  const form = document.getElementById("interest-form");
+  if (form) {
+    // Pre-select an interest from the URL hash, e.g. contact.html#corporate
+    const pre = (location.hash || "").replace("#", "");
+    if (pre) {
+      const box = form.querySelector(`input[name="interest"][value="${CSS.escape(pre)}"]`);
+      if (box) { box.checked = true; form.scrollIntoView({ block: "start" }); }
+    }
+    const status = form.querySelector(".form__status");
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.querySelector('input[name="_honey"]').value) return; // bot
+      status.className = "form__status";
+      btn.disabled = true; btn.textContent = "Sending…";
+      const data = new FormData(form);
+      const interests = data.getAll("interest").join(", ");
+      data.delete("interest");
+      data.set("Interested in", interests || "Not specified");
+      data.set("_subject", "New Aspire Fitness website inquiry");
+      try {
+        const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error("Bad response");
+        status.textContent = "Thank you. Your message is on its way to Michelle, who will reply within a couple of business days.";
+        status.className = "form__status ok";
+        form.reset();
+      } catch (err) {
+        status.innerHTML = "The form could not be sent from this page. Please email <a href=\"mailto:Aspirefitness2023@gmail.com\">Aspirefitness2023@gmail.com</a> or call 612-357-1071.";
+        status.className = "form__status err";
+      } finally {
+        btn.disabled = false; btn.textContent = "Send message";
+      }
+    });
+  }
+})();
