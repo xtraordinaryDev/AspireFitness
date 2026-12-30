@@ -72,7 +72,7 @@
       try {
         const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error("Bad response");
-        status.textContent = "Thank you. Your message is on its way to Michelle, who will reply within a couple of business days.";
+        status.textContent = "Thank you. Your message is on its way to Michelle, and she will be in touch soon.";
         status.className = "form__status ok";
         form.reset();
       } catch (err) {
