@@ -33,6 +33,21 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, no dependencies.
 To preview locally, double-click `index.html`, or run `python3 -m http.server 8080` here and open
 http://localhost:8080.
 
+## Photos and responsive images
+
+Every photo in `assets/img/` ships with smaller copies named `name-480.jpg`, `name-800.jpg` and `name-1200.jpg`, and each `<img>` lists them in a `srcset` so phones download a 100 to 200 KB file instead of the 1 MB original. When you add a new photo, make the copies with the macOS `sips` tool and then copy an existing `<img>` tag's `srcset` and `sizes` pattern:
+
+```
+cd assets/img
+sips --resampleWidth 480 -s formatOptions 70 new-photo.jpg --out new-photo-480.jpg
+sips --resampleWidth 800 -s formatOptions 70 new-photo.jpg --out new-photo-800.jpg
+sips --resampleWidth 1200 -s formatOptions 70 new-photo.jpg --out new-photo-1200.jpg
+```
+
+If a phone photo is stored sideways (it looks rotated in Finder's Get Info but right in Preview), use `--resampleHeight` instead so the displayed width is what gets resized.
+
+On phones, the tall photos next to text blocks are cropped to 4:3 with a per-image focal point: the `crop-m` class plus an inline `--mpos` value on the `<img>`. Gallery tiles use an inline `object-position` the same way. Desktop shows the full photo.
+
 ## Deploying
 
 The site is hosted on GitHub Pages from the `main` branch of
