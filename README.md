@@ -26,7 +26,10 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, no dependencies.
 - Ten `.html` files in this folder, one per page. Each page contains its own header, nav and footer,
   so a change to the nav or footer has to be made in all ten files (find-and-replace works well).
 - `assets/css/style.css` is the single stylesheet. Brand colors and fonts are set as variables at the top.
-- `assets/js/main.js` handles the mobile menu, the testimonial carousel, the contact form and the footer year.
+- `assets/js/main.js` handles the mobile menu, the testimonial carousel, the contact form, the footer year
+  and the home-page hero's animated dot field (a `<canvas>` behind the headline). The field's two colors are
+  the `BASE` and `HOT` constants in that block; dot spacing is `gap`. It pauses when the tab is hidden and
+  draws a single still frame when the visitor has "reduce motion" turned on.
 - `assets/img/`, `assets/flyers/` and `assets/video/` hold the photos, flyers, logo and videos.
 - Fonts (Fraunces + Figtree) load from Google Fonts.
 
