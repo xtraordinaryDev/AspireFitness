@@ -353,7 +353,7 @@ table.schedule tr:last-child td { border-bottom: 0; }
 .carousel__btn:hover { border-color: var(--purple); color: var(--purple); }
 
 /* Gallery */
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: .8rem; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; grid-auto-flow: dense; gap: .8rem; }
 .gallery a, .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: 12px; display: block; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .gallery a:hover img, .gallery figure:hover img { transform: scale(1.04); }
@@ -363,7 +363,7 @@ table.schedule tr:last-child td { border-bottom: 0; }
   position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem .9rem .7rem; font-size: .85rem; color: #fff; font-weight: 600;
   background: linear-gradient(transparent, rgba(0,0,0,.65));
 }
-@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; } }
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; } .gallery .tall--square-mobile { grid-column: span 2; grid-row: span 2; } }
 @media (max-width: 480px) { .gallery .wide { grid-column: span 2; } }
 
 /* Event cards (workshops) */
