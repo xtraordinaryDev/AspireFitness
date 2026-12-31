@@ -27,17 +27,16 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, no dependencies.
   so a change to the nav or footer has to be made in all ten files (find-and-replace works well).
 - `assets/css/style.css` is the single stylesheet. Brand colors and fonts are set as variables at the top.
 - `assets/js/main.js` handles the mobile menu, the testimonial carousel, the contact form, the footer year
-  and the home-page hero's animated dot field (a `<canvas>` behind the headline). The field's two colors are
-  the `BASE` and `HOT` constants in that block; dot spacing is `gap`. It pauses when the tab is hidden and
-  draws a single still frame when the visitor has "reduce motion" turned on.
+  and the scroll parallax for the two photo bands on the home page.
 - `assets/img/`, `assets/flyers/` and `assets/video/` hold the photos, flyers, logo and videos.
-  `assets/img/bg/` holds three line-art SVGs (a tile of fitness icons, a weight plate, a kettlebell)
-  used as decorative section backgrounds on the home page.
-- Home-page sections carry a `bg` class with decorative layers before their `.container`: tiled
-  icons, large plate / kettlebell outlines, blurred color washes, ruled lines, concentric rings, a
-  giant quote mark, or a darkened gym photo. Layers marked `data-parallax="0.2"` drift at that
-  fraction of the scroll speed (handled in `main.js`, off under "reduce motion"). To give another
-  section a background, add `bg` to the section and copy one of the layer `<div>`s from `index.html`.
+- Colors live in the `:root` block at the top of the stylesheet. `--midnight` is the header, footer and
+  dark-band color; `--grad` is the softened pink-purple-blue brand gradient used for buttons and accents.
+- The nav shows six links (About, Women's Health, Strength Training, Workshops & Events, Resources,
+  Contact) plus the "Book a consult" button. Corporate, Books and Testimonials are reached from the
+  footer and from the home page. The nav block is identical on every page except the `active` class.
+- Some home-page sections carry a `bg` class with soft layers behind their `.container`: blurred color
+  washes, a glow, or a darkened gym photo. Photo layers marked `data-parallax="0.3"` drift at that fraction
+  of the scroll speed (off under "reduce motion").
 - Fonts (Fraunces + Figtree) load from Google Fonts.
 
 To preview locally, double-click `index.html`, or run `python3 -m http.server 8080` here and open
@@ -98,6 +97,21 @@ and the fetch call in `assets/js/main.js`.
 - **Email** is Michelle@aspirefitnessmn.com. The first form submission triggers a one-time FormSubmit
   activation email to that address; the link in it must be clicked before messages are delivered.
 
+## Client revision round (Dec 31, 2026)
+
+Changes made from Michelle's first review of the site:
+
+- Header, footer and dark bands changed from black to deep midnight purple; logo made transparent and enlarged.
+- Brand palette softened: more purple and blue, pink reduced to an accent, gentler gradients.
+- Decorative dot field, fitness-icon patterns, plate/kettlebell outlines, rings and ruled lines removed.
+  Soft color washes and the two photo bands stay.
+- Nav simplified from ten links to six; "Training" renamed "Strength Training".
+- Home page reorganized: hero (group photo), quick-actions strip (consultation, cohort, workshop
+  registration), three pillars (education & coaching / strength & physical wellness / workshops &
+  community outreach), Michelle, mission, who this is for, workshops, testimonials, book, gallery, CTA.
+- Copy repositioned as a women's health and wellness practice for every stage of life, with inclusivity
+  and underserved communities named in the mission and third pillar.
+
 ## Still open
 
 1. **Email for the domain.** aspirefitnessmn.com has no MX records, so Michelle@aspirefitnessmn.com
@@ -115,5 +129,6 @@ and the fetch call in `assets/js/main.js`.
 - `assets/img/` photos were resized to 900–2000 px and re-compressed for the web. Originals remain in
   the shared Downloads folder.
 - `assets/video/` MP4s were re-encoded from the original .mov files at 540x960, roughly 3–6 MB each.
-- `assets/img/logo-mark.png` is a square crop of the supplied logo for the nav and favicon.
-  The logo has a black background, which is why the header and footer are black.
+- `assets/img/logo-mark.png` and `logo-full.png` are the supplied logo files, which have a solid black
+  background. `logo-mark-112.png` and `logo-full-360.png` are copies with the black removed (transparent),
+  used in the header and footer so the logo sits on the midnight purple.

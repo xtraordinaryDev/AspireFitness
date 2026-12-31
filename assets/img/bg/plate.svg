@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none" stroke="#7c3fd6" stroke-width="2.5">
-  <circle cx="300" cy="300" r="292"/>
-  <circle cx="300" cy="300" r="256" stroke-width="14" opacity=".55"/>
-  <circle cx="300" cy="300" r="214"/>
-  <circle cx="300" cy="300" r="120" stroke-width="2"/>
-  <circle cx="300" cy="300" r="64"/>
-  <circle cx="300" cy="300" r="30"/>
-  <g stroke-width="2"><path d="M300 8v34M300 558v34M8 300h34M558 300h34"/></g>
-</svg>
