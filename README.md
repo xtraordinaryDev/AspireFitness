@@ -37,14 +37,18 @@ http://localhost:8080.
 
 The site is hosted on GitHub Pages from the `main` branch of
 https://github.com/xtraordinaryDev/AspireFitness and is live at
-**https://xtraordinarydev.github.io/AspireFitness/**.
+**https://aspirefitnessmn.com/** (the old
+https://xtraordinarydev.github.io/AspireFitness/ address redirects there).
 
 Every push to `main` runs `.github/workflows/static.yml`, which uploads the repository as-is and
 deploys it. Nothing to build. To publish a change: edit, commit, `git push`, and wait a minute or two
 for the "Deploy static content to Pages" run to finish under the repo's Actions tab.
 
-A custom domain can be added later under Settings → Pages once one is purchased (the intake form says
-none is owned yet).
+The custom domain is set under the repo's Settings → Pages (not a `CNAME` file, since the site deploys
+through the Actions workflow). DNS lives at GoDaddy: four `A` records on `@` pointing to GitHub Pages
+(185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `www` CNAME to
+`xtraordinarydev.github.io`. The domain has no MX records, so it cannot receive email until a mail
+provider is connected.
 
 ## The contact form
 
@@ -71,9 +75,8 @@ and the fetch call in `assets/js/main.js`.
 
 ## Still open
 
-1. **Custom domain.** Xavier has bought one. Once it is attached under the repo's Settings > Pages,
-   replace `https://xtraordinarydev.github.io/AspireFitness/` in the canonical and og:url tags of all 12
-   HTML files and in this README.
+1. **Email for the domain.** aspirefitnessmn.com has no MX records, so Michelle@aspirefitnessmn.com
+   cannot receive mail yet, including the FormSubmit activation email and contact-form messages.
 2. **Event photo grouping.** "EmpowHer workshop" vs "EmpowHer 2.0" photos were sorted by the order Michelle
    sent them, not by labels. Confirm the captions.
 3. **Spelling of EmpowHer.** The intake uses "EmpowHer"; the photo folders say "Empower". Site uses EmpowHer.
