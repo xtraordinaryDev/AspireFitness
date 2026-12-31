@@ -232,6 +232,107 @@ ul.clean { list-style: none; margin: 0; padding: 0; }
   .hero__pill-loc { display: none; }
 }
 
+/* ------------------------------------------- Section backgrounds (home) */
+/* A section with .bg gets decorative layers behind its .container: a tiled
+   fitness line-art pattern, large plate / kettlebell outlines, blurred color
+   washes, or a darkened photo. Layers with data-parallax drift at a fraction
+   of the scroll speed (see main.js). All layers are aria-hidden and inert. */
+.bg { position: relative; overflow: hidden; isolation: isolate; }
+.bg > .container { position: relative; z-index: 1; }
+.bg__layer, .bg__shape, .bg__blob, .bg__photo, .bg__quote, .bg__glow {
+  position: absolute; pointer-events: none; z-index: 0; will-change: transform;
+}
+.bg__layer { inset: -160px 0; }
+.bg__icons {
+  background: url("../img/bg/icons.svg") 0 0 / 360px 360px repeat;
+  opacity: .085;
+}
+.bg__icons--faint { opacity: .05; }
+.bg__icons--light { filter: brightness(0) invert(1); opacity: .07; }
+.bg__shape { background: center / contain no-repeat; }
+.bg__shape--plate {
+  width: 620px; height: 620px; right: -170px; top: -110px;
+  background-image: url("../img/bg/plate.svg"); opacity: .13;
+}
+.bg__shape--kettlebell {
+  width: 440px; height: 520px; right: -70px; bottom: -150px;
+  background-image: url("../img/bg/kettlebell.svg"); opacity: .17;
+}
+.bg__blob {
+  width: 560px; height: 560px; border-radius: 50%; filter: blur(80px); opacity: .5;
+  animation: blobDrift 22s ease-in-out infinite alternate;
+}
+.bg__blob--pink { background: rgba(232,68,156,.38); left: -200px; top: -180px; }
+.bg__blob--blue { background: rgba(59,92,240,.34); right: -220px; bottom: -240px; animation-delay: -11s; }
+.bg__blob--purple { background: rgba(124,63,214,.34); left: -160px; bottom: -260px; animation-delay: -6s; }
+.bg__blob--right { left: auto; top: -220px; right: -180px; animation-delay: -15s; }
+@keyframes blobDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(50px, 36px, 0) scale(1.14); }
+}
+.bg__grid {
+  background-image:
+    linear-gradient(rgba(124,63,214,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,63,214,.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, #000 20%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 50%, #000 20%, transparent 72%);
+}
+.bg__rules {
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(124,63,214,.09) 35px 36px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+.bg__glow {
+  left: -10%; top: 50%; width: 60%; height: 120%; transform: translateY(-50%);
+  background: radial-gradient(ellipse at center, rgba(232,68,156,.16), rgba(59,92,240,.10) 45%, transparent 70%);
+}
+.bg__rings {
+  inset: -200px 0;
+  background: repeating-radial-gradient(circle at 24% 50%, transparent 0 52px, rgba(124,63,214,.12) 52px 54px);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 50%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 70% at 30% 50%, #000 20%, transparent 70%);
+}
+.bg__quote {
+  right: 2%; top: -1.2rem; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(11rem, 22vw, 20rem); line-height: 1; color: rgba(124,63,214,.12);
+  user-select: none;
+}
+/* Photo sections: darkened photo with a brand tint so cards and text stay legible */
+.bg__photo { inset: -32% 0; }
+.bg__photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+}
+.bg__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 90% at 12% 20%, rgba(232,68,156,.30), transparent 60%),
+    radial-gradient(60% 90% at 92% 85%, rgba(59,92,240,.34), transparent 60%),
+    linear-gradient(180deg, rgba(23,20,31,.84), rgba(23,20,31,.80) 55%, rgba(23,20,31,.90));
+}
+.bg--photo { background: var(--ink); }
+.bg--photo.cta-band::before { display: none; }
+@media (max-width: 900px) {
+  .bg__shape--plate { width: 420px; height: 420px; right: -160px; top: -80px; }
+  .bg__shape--kettlebell { width: 300px; height: 360px; right: -90px; bottom: -110px; }
+  .bg__blob { filter: blur(60px); width: 420px; height: 420px; }
+  .bg__photo { inset: -22% 0; }
+  .bg__photo::after {
+    background:
+      radial-gradient(70% 90% at 12% 20%, rgba(232,68,156,.28), transparent 60%),
+      radial-gradient(60% 90% at 92% 85%, rgba(59,92,240,.30), transparent 60%),
+      linear-gradient(180deg, rgba(23,20,31,.88), rgba(23,20,31,.84) 55%, rgba(23,20,31,.92));
+  }
+  .bg__icons { opacity: .06; }
+  .bg__icons--faint { opacity: .04; }
+  .bg__icons--light { opacity: .06; }
+  .bg__shape--plate, .bg__shape--kettlebell { opacity: .11; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg__layer, .bg__shape, .bg__blob, .bg__photo, .bg__quote, .bg__glow { will-change: auto; }
+}
+
 /* Page hero (interior pages) */
 .page-hero {
   position: relative; overflow: hidden; background: var(--ink); color: #fff;

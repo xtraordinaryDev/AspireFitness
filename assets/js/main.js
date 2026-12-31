@@ -133,6 +133,42 @@
     if (reduce) draw(performance.now()); else raf = requestAnimationFrame(draw);
   }
 
+  // Scroll parallax for decorative background layers ([data-parallax="speed"]).
+  // Each layer is offset by a fraction of how far its section's centre is from
+  // the viewport centre, so backgrounds drift slower than the content. Only
+  // sections currently on screen are updated. Off when reduced motion is on.
+  const layers = Array.from(document.querySelectorAll("[data-parallax]"));
+  if (layers.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const items = layers.map((el) => ({ el, speed: parseFloat(el.getAttribute("data-parallax")) || 0.2, host: el.parentElement, visible: false }));
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const amp = coarse ? 0.6 : 1;
+      for (const it of items) {
+        if (!it.visible) continue;
+        const r = it.host.getBoundingClientRect();
+        const centre = r.top + r.height / 2;
+        const y = (vh / 2 - centre) * it.speed * amp;
+        it.el.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+      }
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) { const it = items.find((i) => i.host === e.target); if (it) it.visible = e.isIntersecting; }
+        request();
+      }, { rootMargin: "20% 0px" });
+      items.forEach((it) => io.observe(it.host));
+    } else {
+      items.forEach((it) => { it.visible = true; });
+    }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    request();
+  }
+
   // Carousels: native scroll-snap with buttons and arrow keys
   document.querySelectorAll(".carousel").forEach((c) => {
     const track = c.querySelector(".carousel__track");

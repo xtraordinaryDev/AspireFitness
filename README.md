@@ -31,6 +31,13 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks, no dependencies.
   the `BASE` and `HOT` constants in that block; dot spacing is `gap`. It pauses when the tab is hidden and
   draws a single still frame when the visitor has "reduce motion" turned on.
 - `assets/img/`, `assets/flyers/` and `assets/video/` hold the photos, flyers, logo and videos.
+  `assets/img/bg/` holds three line-art SVGs (a tile of fitness icons, a weight plate, a kettlebell)
+  used as decorative section backgrounds on the home page.
+- Home-page sections carry a `bg` class with decorative layers before their `.container`: tiled
+  icons, large plate / kettlebell outlines, blurred color washes, ruled lines, concentric rings, a
+  giant quote mark, or a darkened gym photo. Layers marked `data-parallax="0.2"` drift at that
+  fraction of the scroll speed (handled in `main.js`, off under "reduce motion"). To give another
+  section a background, add `bg` to the section and copy one of the layer `<div>`s from `index.html`.
 - Fonts (Fraunces + Figtree) load from Google Fonts.
 
 To preview locally, double-click `index.html`, or run `python3 -m http.server 8080` here and open
